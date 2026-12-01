@@ -1,0 +1,38 @@
+# Settings from the published chapter (Sec. IV-V). Comments mark the places
+# where this implementation had to choose something the paper does not pin down.
+data:
+  n_users: 500
+  sessions_per_user: 60          # 500 x 60 = 30,000 sessions
+  anomaly_rate: 0.05             # 1,500 anomalies, uniform over 6 attack types
+  history_len: 8
+  action_len: 16
+split:                           # per-user chronological split (no leakage in time)
+  train_frac: 0.60               # normal sessions only are used for training
+  val_frac: 0.15                 # early stopping, score normalisation, gate fit, GEV fit
+  # remaining 25% of each user's timeline is the test set
+model:
+  modal_dim: 48
+  hidden_dim: 128
+  latent_dim: 64
+  lstm_hidden: 32
+  action_emb: 32
+  use_network: true
+train:
+  epochs: 60
+  batch_size: 256
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  eta_min: 1.0e-5
+  beta_kl: 0.5
+  kl_anneal_epochs: 10
+  lambda_con: 0.1
+  tau: 0.07
+  grad_clip: 1.0
+  patience: 12
+scoring:
+  cov_shrinkage: ledoit_wolf     # paper: Sigma + eps*I; see README "Deviations"
+  gate_epochs: 300
+  gate_lr: 1.0e-2
+  gev_tail_quantile: 0.75        # fit GEV to upper quartile of normal val scores
+  gev_threshold_quantile: 0.999
+seeds: [42, 43, 44, 45, 46]

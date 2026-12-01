@@ -1,0 +1,8 @@
+# Tiny config used by the tests and CI. Not a benchmark.
+data: {n_users: 30, sessions_per_user: 40, anomaly_rate: 0.1, history_len: 8, action_len: 16}
+split: {train_frac: 0.6, val_frac: 0.15}
+model: {modal_dim: 16, hidden_dim: 32, latent_dim: 8, lstm_hidden: 8, action_emb: 16, use_network: true}
+train: {epochs: 2, batch_size: 64, lr: 1.0e-3, weight_decay: 1.0e-4, eta_min: 1.0e-5, beta_kl: 0.5,
+        kl_anneal_epochs: 1, lambda_con: 0.1, tau: 0.07, grad_clip: 1.0, patience: 5}
+scoring: {cov_shrinkage: ledoit_wolf, gate_epochs: 20, gate_lr: 1.0e-2, gev_tail_quantile: 0.75, gev_threshold_quantile: 0.999}
+seeds: [0]
