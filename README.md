@@ -2,6 +2,10 @@
 
 [![tests](https://github.com/eshan-159/BEAST/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/eshan-159/BEAST/actions/workflows/tests.yml)
 
+**Paper:** [BEAST — IIP Series Vol. 6 (2026), DOI 10.58532/nbennurDLIS2B3P1C2](https://www.doi.org/10.58532/nbennurDLIS2B3P1C2) · [chapter page](https://iipseries.org/viewpaper.php?pid=14144)
+
+**Result:** **AUROC 0.985** (± 0.004, AP 0.870) on the synthetic 30,000-session benchmark across 5 seeds. For comparison, the best classical baseline scores AUROC 0.804. Details are in [Results](#results-synthetic-benchmark).
+
 ## Publication
 
 Eshan and Saurav Kumar. **"BEAST: Behavioral Anomaly Detection via Cross-Modal Attention Fusion and
