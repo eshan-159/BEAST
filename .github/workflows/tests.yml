@@ -1,0 +1,24 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install (CPU-only torch)
+        run: |
+          pip install --index-url https://download.pytorch.org/whl/cpu "$(grep '^torch==' requirements.txt)"
+          pip install -r requirements.txt
+      - run: python -m pytest -q
+      - name: CLI smoke run (tiny config, not a benchmark)
+        run: |
+          python -m beast.train --config configs/smoke.yaml
+          python -m beast.evaluate --config configs/smoke.yaml --no-baselines --out /tmp/smoke_metrics.json
